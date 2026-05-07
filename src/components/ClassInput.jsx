@@ -1,5 +1,7 @@
 /* eslint-disable react/destructuring-assignment */
+import Count from './Count';
 import React, { Component } from 'react';
+
 
 class ClassInput extends Component {
   constructor(props) {
@@ -12,6 +14,8 @@ class ClassInput extends Component {
 
     this.handleInputChange = this.handleInputChange.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
+    this.handleDelete = this.handleDelete.bind(this);
+    this.getSequentialId = this.getSequentialId.bind(this);
   }
 
   handleInputChange(e) {
@@ -23,10 +27,12 @@ class ClassInput extends Component {
 
   handleSubmit(e) {
     e.preventDefault();
-    this.setState((state) => ({
-      todos: state.todos.concat({id: this.getSequentialId(), text: state.inputVal}),
-      inputVal: '',
-    }));
+    if (!!this.state.inputVal) {
+      this.setState((state) => ({
+        todos: state.todos.concat({id: this.getSequentialId(), text: state.inputVal}),
+        inputVal: '',
+      }));
+    }
   }
 
   handleDelete(todoId) {
@@ -51,6 +57,7 @@ class ClassInput extends Component {
       <section>
         {/* eslint-disable-next-line react/prop-types */}
         <h3>{this.props.name}</h3>
+        <Count todosCount={this.state.todos.length} />
         {/* The input field to enter To-Do's */}
         <form onSubmit={this.handleSubmit}>
           {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}

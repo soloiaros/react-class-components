@@ -78,3 +78,9 @@ li > button {
   align-items: center;
   justify-content: space-between;
 }
+
+.todo-counter p {
+  color: #eee;
+  font-family: 'Merriweather', serif;
+  font-size: 1.37rem;
+}
