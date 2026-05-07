@@ -6,7 +6,7 @@ class ClassInput extends Component {
     super(props);
 
     this.state = {
-      todos: ['Just some demo tasks', 'As an example'],
+      todos: [{id: 0, text: 'Just some demo tasks'}, {id: 1, text: 'As an example'}],
       inputVal: '',
     };
 
@@ -24,9 +24,26 @@ class ClassInput extends Component {
   handleSubmit(e) {
     e.preventDefault();
     this.setState((state) => ({
-      todos: state.todos.concat(state.inputVal),
+      todos: state.todos.concat({id: this.getSequentialId(), text: state.inputVal}),
       inputVal: '',
     }));
+  }
+
+  handleDelete(todoId) {
+    this.setState((state) => ({
+      ...state,
+      todos: state.todos.filter(todo => todo.id !== todoId),
+    }))
+  }
+
+  getSequentialId() {
+    const allIdsSorted = this.state.todos.map(todo => todo.id).sort((a, b) => a - b);
+    let newId = 0;
+    for (let iterId of allIdsSorted) {
+      if (iterId > newId) return newId;
+      newId += 1;
+    }
+    return newId;
   }
 
   render() {
@@ -50,7 +67,10 @@ class ClassInput extends Component {
         {/* The list of all the To-Do's, displayed */}
         <ul>
           {this.state.todos.map((todo) => (
-            <li key={todo}>{todo}</li>
+            <li className="todo-wrapper" key={todo.id}>
+              {todo.text}
+              <button onClick={() => this.handleDelete(todo.id)}>Delete</button>
+            </li>
           ))}
         </ul>
       </section>

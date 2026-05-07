@@ -55,6 +55,7 @@ ul {
 li {
   width: 100%;
   font-family: 'Merriweather', serif;
+  margin-block: 1rem;
 }
 
 button {
@@ -64,4 +65,16 @@ button {
   border: none;
   border-radius: 0.25rem;
   font-family: 'Merriweather', serif;
+  cursor: pointer;
+}
+
+li > button {
+  color: crimson;
+}
+
+.todo-wrapper {
+  display: flex;
+  gap: 1fr;
+  align-items: center;
+  justify-content: space-between;
 }
