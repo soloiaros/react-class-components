@@ -1,5 +1,6 @@
 /* eslint-disable react/destructuring-assignment */
 import Count from './Count';
+import Todo from './Todo';
 import React, { Component } from 'react';
 
 
@@ -8,7 +9,7 @@ class ClassInput extends Component {
     super(props);
 
     this.state = {
-      todos: [{id: 0, text: 'Just some demo tasks'}, {id: 1, text: 'As an example'}],
+      todos: [{id: 0, text: 'Just some demo tasks', editModeOn: false}, {id: 1, text: 'As an example', editModeOn: false}],
       inputVal: '',
     };
 
@@ -16,6 +17,8 @@ class ClassInput extends Component {
     this.handleSubmit = this.handleSubmit.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
     this.getSequentialId = this.getSequentialId.bind(this);
+    this.handleEdit = this.handleEdit.bind(this);
+    this.handleResubmit = this.handleResubmit.bind(this);
   }
 
   handleInputChange(e) {
@@ -39,6 +42,20 @@ class ClassInput extends Component {
     this.setState((state) => ({
       ...state,
       todos: state.todos.filter(todo => todo.id !== todoId),
+    }))
+  }
+
+  handleResubmit(newText, id) {
+    this.setState(state => ({
+      ...state,
+      todos: state.todos.map(todo => todo.id === id ? {text: newText, id: id, editModeOn: false} : {...todo}),
+    }))
+  }
+
+  handleEdit(id) {
+    this.setState(state => ({
+      ...state,
+      todos: state.todos.map(todo => todo.id === id ? {...todo, editModeOn: true} : {...todo}),
     }))
   }
 
@@ -75,8 +92,7 @@ class ClassInput extends Component {
         <ul>
           {this.state.todos.map((todo) => (
             <li className="todo-wrapper" key={todo.id}>
-              {todo.text}
-              <button onClick={() => this.handleDelete(todo.id)}>Delete</button>
+              <Todo text={todo.text} id={todo.id} onResubmit={this.handleResubmit} onDelete={this.handleDelete} editModeOn={todo.editModeOn} onEdit={this.handleEdit} />
             </li>
           ))}
         </ul>
