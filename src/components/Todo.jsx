@@ -15,21 +15,21 @@ export default class Todo extends Component {
 
     composeInDisplayState() {
         return (
-            <>
-            {this.props.text}
-            <button onClick={() => this.props.onEdit(this.props.id)}>Edit</button>
-            <button onClick={() => this.props.onDelete(this.props.id)}>Delete</button>
-            </>
+            <div className="todo-container" aria-label="task">
+                <p>{this.props.text}</p>
+                <button onClick={() => this.props.onEdit(this.props.id)}>Edit</button>
+                <button onClick={() => this.props.onDelete(this.props.id)}>Delete</button>
+            </div>
         )
     }
 
     composeInEditState() {
         return (
-            <>
-            <input type="text" value={this.state.text} onChange={this.handleValueChange} />
-            <button onClick={() => this.props.onResubmit(this.state.text, this.props.id)}>Resubmit</button>
-            <button onClick={() => this.props.onDelete(this.props.id)}>Delete</button>
-            </>
+            <div className="todo-container" aria-label="task">
+                <input type="text" value={this.state.text} onChange={this.handleValueChange} />
+                <button onClick={() => this.props.onResubmit(this.state.text, this.props.id)}>Resubmit</button>
+                <button onClick={() => this.props.onDelete(this.props.id)}>Delete</button>
+            </div>
         )
     }
 
